@@ -219,13 +219,13 @@ struct AppSettingsPage {
       if (uris.length === 0) {
         return;
       }
-      const file: fileIo.File = fileIo.openSync(
+      const file: fileIo.File = await fileIo.open(
         uris[0], fileIo.OpenMode.WRITE_ONLY | fileIo.OpenMode.CREATE | fileIo.OpenMode.TRUNC
       );
       try {
-        fileIo.writeSync(file.fd, text);
+        await fileIo.write(file.fd, text);
       } finally {
-        fileIo.closeSync(file);
+        await fileIo.close(file);
       }
       promptAction.showToast({ message: '日志已导出' });
     } catch (e) {

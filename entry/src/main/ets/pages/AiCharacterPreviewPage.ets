@@ -293,11 +293,11 @@ struct AiCharacterPreviewPage {
 
   /** 写入 JSON 文本到文件(UTF-8) */
   private async writeJsonToFile(uri: string, jsonString: string): Promise<void> {
-    const file: fileIo.File = fileIo.openSync(uri, fileIo.OpenMode.WRITE_ONLY | fileIo.OpenMode.CREATE);
+    const file: fileIo.File = await fileIo.open(uri, fileIo.OpenMode.WRITE_ONLY | fileIo.OpenMode.CREATE);
     try {
-      fileIo.writeSync(file.fd, jsonString);
+      await fileIo.write(file.fd, jsonString);
     } finally {
-      fileIo.closeSync(file);
+      await fileIo.close(file);
     }
   }
 
